@@ -5,6 +5,7 @@ Experiência romântica criada especialmente para meu amor. Site estático, resp
 ## Sites
 - **Bom dia:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/
 - **Boa noite:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/boa-noite.html
+- **Bom dia 3D:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/bom-dia-3d.html
 
 ## Experiência de bom dia
 - Abertura cinematográfica, céu estrelado, partículas e animações delicadas.
@@ -53,3 +54,11 @@ As alterações na branch `main` são publicadas pelo GitHub Pages/GitHub Action
 
 ## Atualização visual — experiência noturna imersiva
 A página de boa noite foi ampliada com animações 3D em CSS, coração 3D interativo, cards com efeito de inclinação, toca-discos animado e música “Perfect”, de Ed Sheeran, incorporada pelo YouTube após toque do usuário, poema original, constelação de desejos clicáveis, carta-surpresa em envelope animado, promessas de carinho e oração ampliada pelo relacionamento. O player depende do YouTube e da conexão; o navegador pode bloquear reprodução automática até a pessoa tocar em reproduzir.
+
+## Bom dia 3D
+A página `bom-dia-3d.html` é uma experiência independente que vai do amanhecer à noite:
+- Abertura "Psiu… acorda, amor" com música de caixinha gerada no navegador.
+- Milhares de partículas 3D (Three.js) que formam coração, os dias de namoro, "Bom dia", galáxia, infinito, "Eu te amo" e "Pra sempre".
+- Contador com efeito de virada, próximo mesversário e marcos do namoro desde **17/11/2024**.
+- Mensagem do dia digitada, raspadinha com vale-presente, álbum 3D de polaroids, 16 motivos, cartas "Abra quando…", carta em envelope e coração para segurar no final.
+- Fotos adicionadas ficam salvas só no aparelho (IndexedDB).
