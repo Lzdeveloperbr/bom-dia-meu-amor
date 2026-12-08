@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra você, meu amor</title>
+<meta name="claude:search" content="Carta de desculpas interativa em forma de site minimalista, escuro como a noite e que amanhece no final. Quem lê toca para abrir, desce por uma história em que um fio vermelho se embola e vira coração, toca em palavras que se transformam e segura um botão para dar um nó no fio. Lembra uma carta de amor animada ou um cartão romântico digital com música de caixinha.">
+<meta name="description" content="Lê com calma. De preferência com som.">
+<meta property="og:title" content="Pra você, meu amor">
+<meta property="og:description" content="Lê com calma. De preferência com som.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0a0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5C6.5 16.4 3 13 3 9.2 3 6.6 5 4.8 7.3 4.8c1.9 0 3.6 1.1 4.7 2.9 1.1-1.8 2.8-2.9 4.7-2.9C19 4.8 21 6.6 21 9.2c0 3.8-3.5 7.2-9 11.3z' fill='none' stroke='%23e3364c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('noanim','opening','opened')},4000)</script>
+<style>
+/* VOICE   occasion, hushed and tender: a private letter read alone, at night
+   IDEA    the red thread of fate: one crimson thread runs through a dark letter that ends at dawn
+   PICTURE the thread itself, drawn on demand: a loose loop at the door, a tangle that turns into a heart, a knot she ties
+   COLOUR  night #0d0a0c, warm paper-white ink #f1e7e1, crimson thread #e3364c; dawn #f5e6dc with ink #2b1b1e at the end
+   TYPE    Instrument Serif for the big lines, Newsreader for the letter, Caveat for his handwriting
+   LAYOUT  one left-aligned letter column at every width, drawings span the screen; phone and laptop keep the same order */
+:root{color-scheme:dark;--bg:#0d0a0c;--ink:#f1e7e1;--mute:#a6968f;--red:#e3364c;--dawn:#f5e6dc;--dink:#2b1b1e;--serif:"Newsreader",Georgia,"Times New Roman",serif;--disp:"Instrument Serif","Newsreader",Georgia,serif;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.62 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.js:not(.opening),.js:not(.opening) body{overflow:hidden}
+p{margin:0 0 1em}
+.col{width:min(36rem,100%);margin-inline:auto;padding-inline:24px}
+.sec{padding-block:clamp(76px,16vh,170px)}
+.d{margin:0 0 .45em;font:400 clamp(2.6rem,10vw,3.5rem)/1.04 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.l{font:400 clamp(1.5rem,5.6vw,2rem)/1.28 var(--disp);text-wrap:balance}
+.s{font-size:.875rem;line-height:1.5;color:var(--mute)}
+.h{font-family:var(--hand);font-weight:500}
+.it{font-style:italic}
+.red{color:var(--red)}
+.js .rv,.js .mv{opacity:0;transform:translateY(14px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in,.js .mv.in,.noanim .rv,.noanim .mv{opacity:1;transform:none}
+.beat{animation:hb 1.2s ease-in-out infinite;transform-origin:var(--ox,50%) var(--oy,50%)}
+@keyframes hb{0%,30%,100%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}23%{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.gate{display:none}
+.js .gate{display:block;position:fixed;inset:0;z-index:60;background:var(--bg);cursor:pointer;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent;transition:opacity 1s ease .95s,visibility 0s linear 2s}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 60%;animation:breath 5.5s ease-in-out infinite}
+.gate p{position:absolute;left:0;right:0;margin:0;padding-inline:24px;text-align:center;transition:opacity .6s ease}
+.g1{top:21%;font:italic 400 clamp(2.6rem,11vw,3.6rem)/1 var(--disp)}
+.g2{top:calc(60% + 30px);font-size:.9375rem;animation:glow 2.8s ease-in-out infinite}
+.g3{bottom:28px;font-size:.8125rem;color:var(--mute)}
+.gate:focus-visible .g2{text-decoration:underline;text-underline-offset:5px}
+.opening .gate{opacity:0;visibility:hidden;pointer-events:none}
+.opening .gate p{opacity:0;animation:none}
+.opened .gate{display:none}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}
+.snd{display:none;position:fixed;top:14px;right:14px;z-index:50;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(227,54,76,.4);background:rgba(13,10,12,.6);align-items:center;justify-content:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opening .snd{display:flex}
+.snd i{display:block;width:2px;height:13px;border-radius:1px;background:var(--red);transform:scaleY(.3)}
+.snd.on i{animation:eq 1.3s ease-in-out infinite}
+.snd.on i:nth-child(2){animation-delay:.25s}
+.snd.on i:nth-child(3){animation-delay:.5s}
+.snd:focus-visible{outline:1.5px solid var(--red);outline-offset:3px}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+</style>
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="Abrir a carta">
+<canvas id="gcv" aria-hidden="true"></canvas>
+<p class="g1">pra você</p>
+<p class="g2">toque pra abrir</p>
+<p class="g3">melhor com som</p>
+</div>
+<button class="snd" id="snd" type="button" aria-label="Música" aria-pressed="false"><i></i><i></i><i></i></button>
+
+<main>
+<style>
+.hello{position:relative;height:100vh}
+.hello .ln{position:absolute;left:0;right:0;top:calc(60% - .85px);height:1.7px;background:var(--red)}
+.hello .col{position:absolute;left:0;right:0}
+.hello .top{top:max(56px,13%);text-align:right}
+.hello .tl{bottom:calc(40% + 12px)}
+.hello .gr{top:calc(60% + 22px)}
+.hello h1{margin:0}
+.dt{margin:0;font-size:1.4rem;line-height:1.2;color:var(--mute)}
+.hint{position:absolute;left:0;right:0;bottom:18px;margin:0;display:grid;justify-items:center;gap:8px;font-size:.8125rem;color:var(--mute)}
+.hint i{display:block;width:1.5px;height:36px;background:linear-gradient(var(--red),rgba(227,54,76,0));transform-origin:top;animation:drip 2.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+</style>
+<section class="hello" id="hello">
+<span class="ln" aria-hidden="true"></span>
+<div class="col top"><p class="dt h rv" id="dt"></p></div>
+<div class="col tl"><h1 class="d rv">Oi, meu amor.</h1></div>
+<div class="col gr"><p class="it rv" id="gm" data-m="Bom dia." data-t="Boa tarde." data-n="Boa noite." data-x="Eu sei que já tá tarde. Obrigado por abrir mesmo assim.">Que bom que você abriu.</p></div>
+<p class="hint" aria-hidden="true">desce devagar<i></i></p>
+</section>
+
+<style>
+.dl{list-style:none;margin:1.1em 0 1.4em;padding:0;font:500 clamp(1.15rem,5.8vw,1.75rem)/1.55 var(--hand)}
+.dl li{white-space:nowrap}
+.dl span{position:relative;display:inline-block}
+.dl span::after{content:"";position:absolute;left:-3%;right:-3%;top:56%;height:2px;border-radius:2px;background:var(--red);transform:rotate(-1.6deg) scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.6,.1,.3,1)}
+.js .dl li{opacity:0;transform:translateX(-8px);transition:opacity .6s ease,transform .6s ease,color .7s ease}
+.dl li.on,.noanim .dl li{opacity:1;transform:none}
+.dl li.x,.noanim .dl li{color:rgba(241,231,225,.34)}
+.dl li.x span::after,.noanim .dl span::after{transform:rotate(-1.6deg) scaleX(1)}
+</style>
+<section class="sec"><div class="col">
+<p class="l rv">Eu já te fiz site de bom dia e de boa noite. Esse aqui foi o mais difícil de todos.</p>
+<p class="rv">Comecei de vários jeitos:</p>
+<ul class="dl" id="dl">
+<li><span>oi… sobre aquilo que aconteceu</span></li>
+<li><span>eu sei que você tá chateada, mas</span></li>
+<li><span>a gente pode conversar?</span></li>
+<li><span>desculpa por tudo, tá?</span></li>
+</ul>
+<p class="mv" id="dla">Nenhum deles era suficiente. Então eu vou só te falar a verdade.</p>
+</div></section>
+
+<section class="sec"><div class="col">
+<h2 class="d rv">Eu errei.</h2>
+<p class="rv">E não vou diminuir isso, nem procurar justificativa, nem dividir a culpa.</p>
+<p class="rv">Eu te machuquei. Com coisas que eu disse, com coisas que eu deixei de dizer, e com as vezes em que eu não estive do jeito que você precisava.</p>
+<p class="l rv">Você não merecia nada disso.</p>
+</div></section>
+
+<style>
+.ty{font-style:italic;min-height:1.05em;margin-bottom:.5em}
+.cr{display:inline-block;width:2px;height:.78em;margin-left:4px;background:var(--red);vertical-align:-.04em;animation:blink 1.05s steps(1) infinite}
+.cr.off{animation:none;opacity:0;transition:opacity .8s ease}
+@keyframes blink{50%{opacity:0}}
+</style>
+<section class="sec"><div class="col">
+<p class="d ty" id="ty" data-draft="me desculpa, mas">me desculpa.</p>
+<p class="mv" id="s1">Sem “mas”. Sem “só que”. Sem “você também”.</p>
+<p class="l mv" id="s2">Do fundo do meu coração.</p>
+</div></section>
+
+<style>
+.tt{position:relative}
+.tt canvas{display:none}
+.tt .sts{padding-block:40px}
+.js .tt{height:520vh}
+.js .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.js .tt canvas{display:block;position:absolute;left:0;top:0;width:100%;height:64%}
+.js .tt .sts{position:absolute;left:0;right:0;bottom:max(11vh,56px);bottom:max(11svh,56px);padding-block:0}
+.js .st{position:absolute;left:24px;right:24px;bottom:0;margin:0;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+.js .st.on{opacity:1;transform:none}
+.noanim .tt{height:auto}
+.noanim .stk{position:static;height:auto}
+.noanim .tt canvas{display:none}
+.noanim .tt .sts{position:static;padding-block:40px}
+.noanim .st{position:static;opacity:1;transform:none;margin:0 0 1em}
+</style>
+<section class="tt" id="tt"><div class="stk">
+<canvas id="tcv" aria-hidden="true"></canvas>
+<div class="col sts">
+<p class="l st">Uma lenda antiga diz que existe um fio vermelho, invisível, ligando duas pessoas que nasceram pra se encontrar.</p>
+<p class="l st">Ele pode esticar. Pode embolar. Pode dar nó.</p>
+<p class="l st">Mas nunca arrebenta.</p>
+<p class="l st">Eu embolei o nosso. Eu sei.</p>
+<p class="l st">E eu quero desfazer cada nó, com toda a paciência do mundo. Junto com você.</p>
+</div>
+</div></section>
+
+<style>
+.ws{margin:.4em 0 1.6em}
+.w{display:block;position:relative;margin:0;padding:.06em 0;border:0;background:none;color:var(--ink);font:italic 400 clamp(2.3rem,9vw,3.1rem)/1.18 var(--disp);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wf{display:inline-block;background:linear-gradient(90deg,rgba(227,54,76,.75) 55%,transparent 0) left bottom/9px 1.5px repeat-x;transition:background-size .5s ease}
+.wf span,.wt span{display:inline-block;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 40ms)}
+.w.done .wf{background-size:9px 0}
+.w.done .wf span{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.wt{position:absolute;left:0;top:.06em;white-space:nowrap;color:var(--red);pointer-events:none}
+.wt span{opacity:0;transform:translateY(.35em)}
+.w.done .wt span{opacity:1;transform:none;transition-delay:calc(.45s + var(--i) * 55ms)}
+.w:focus-visible{outline:1.5px solid var(--red);outline-offset:4px}
+</style>
+<section class="sec"><div class="col">
+<p class="l rv">Se eu pudesse trocar algumas coisas…</p>
+<p class="s rv">toque em cada palavra</p>
+<div class="ws">
+<button class="w rv" type="button" data-to="cuidado">orgulho</button>
+<button class="w rv" type="button" data-to="conversa">silêncio</button>
+<button class="w rv" type="button" data-to="paciência">pressa</button>
+<button class="w rv" type="button" data-to="ter você">ter razão</button>
+</div>
+<p class="rv">Não dá pra apagar o que já foi. Mas dá pra escolher o que vem agora.</p>
+<p class="l red rv">E eu escolho você.</p>
+</div></section>
+
+<style>
+.ks{list-style:none;margin:.9em 0 1.2em;padding:0}
+.ks li{position:relative;padding-left:26px;margin:0 0 .75em}
+.ks li::before{content:"";position:absolute;left:1px;top:.62em;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--red)}
+</style>
+<section class="sec"><div class="col">
+<p class="l rv">Umas coisas que eu nunca te disse direito:</p>
+<ul class="ks">
+<li class="rv">Que a sua risada conserta o meu dia inteiro.</li>
+<li class="rv">Que eu fico bobo te olhando quando você nem percebe.</li>
+<li class="rv">Que até perder pra você no Roblox vira a melhor parte do meu dia.</li>
+<li class="rv">Que eu tenho orgulho de quem você é.</li>
+<li class="rv">Que você é o meu lugar favorito.</li>
+</ul>
+<p class="it rv">E que eu devia ter dito tudo isso muito mais vezes.</p>
+</div></section>
+
+<style>
+.since{margin:0 0 .15em;font-size:1.55rem;line-height:1.2;color:var(--mute)}
+.big{margin:0;font:400 clamp(4rem,19vw,6.5rem)/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{margin-left:.16em;font-size:.36em;letter-spacing:0;color:var(--mute)}
+.tick{margin:.6em 0 1.6em;font-variant-numeric:tabular-nums}
+</style>
+<section class="sec" id="days" data-start="2024-11-17"><div class="col">
+<p class="since h rv">desde 17 de novembro de 2024</p>
+<p class="big rv"><span id="dn">751</span><small>dias</small></p>
+<p class="s tick rv" id="dtx">e contando, a cada segundo</p>
+<p class="l rv">Em cada um deles, eu escolheria você de novo.</p>
+</div></section>
+
+<style>
+.pr{list-style:none;margin:1.3em 0 0;padding:0}
+.pr li{position:relative;padding:0 0 1.25em 32px}
+.pr li::before{content:"";position:absolute;left:5.25px;top:0;bottom:0;width:1.5px;background:var(--red);transform-origin:top}
+.pr li:first-child::before{top:.75em}
+.pr li:last-child::before{bottom:auto;height:.75em}
+.pr li::after{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--red);background:var(--bg)}
+.js .pr li::before{transform:scaleY(0);transition:transform 1.2s cubic-bezier(.6,.1,.3,1) .2s}
+.js .pr li::after{transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.js .pr li.in::before,.js .pr li.in::after,.noanim .pr li::before,.noanim .pr li::after{transform:none}
+</style>
+<section class="sec"><div class="col">
+<h2 class="d rv">O que eu te prometo</h2>
+<p class="s rv">(só o que eu sei que consigo cumprir)</p>
+<ol class="pr">
+<li class="rv">Te ouvir até o fim, antes de responder.</li>
+<li class="rv">Não deixar o orgulho falar mais alto que a gente.</li>
+<li class="rv">Pedir desculpa sem “mas”.</li>
+<li class="rv">Cuidar de você nos dias fáceis e, principalmente, nos difíceis.</li>
+<li class="rv">Te provar tudo isso com atitude, todo dia. Não só com um site bonito.</li>
+</ol>
+</div></section>
+
+<section class="sec"><div class="col">
+<h2 class="d rv">Não precisa me responder agora.</h2>
+<p class="rv">Se você precisar de tempo, eu espero.<br>Se precisar de espaço, eu respeito.<br>E quando quiser conversar, eu tô aqui.</p>
+</div></section>
+
+<style>
+.kf{position:relative;height:210px;margin:1.2em 0 .4em}
+.kf canvas{position:absolute;inset:0;width:100%;height:100%}
+.who{position:absolute;top:calc(66% + 12px);font-size:1.45rem;line-height:1;color:var(--mute);transform:translateX(-50%)}
+.who.a{left:8%}
+.who.b{left:92%}
+.hold{position:relative;display:grid;place-items:center;width:136px;height:136px;margin:6px auto 0;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(227,54,76,.13),rgba(227,54,76,0) 68%);color:var(--ink);font:italic 400 1.35rem/1.1 var(--disp);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .25s ease}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.hold circle{fill:none;stroke-width:1.5}
+.hold .trk{stroke:rgba(241,231,225,.16)}
+.hold .arc{stroke:var(--red);stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:289.03}
+.hold.down{transform:scale(.96)}
+.hold.ok{cursor:default;color:var(--red);font-size:2rem}
+.hold:focus-visible{outline:1.5px solid var(--red);outline-offset:4px}
+.hh{text-align:center;margin:.9em 0 2.2em;min-height:1.5em}
+.tied{margin-top:2.6em}
+.pt{position:fixed;z-index:40;pointer-events:none;color:var(--red);font-size:15px;line-height:1;opacity:0;animation:up 3.8s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(var(--s))}}
+</style>
+<section class="sec" id="knot"><div class="col">
+<p class="l rv">Mas se você ainda quiser tentar…</p>
+<div class="kf rv"><canvas id="kcv" aria-hidden="true"></canvas><span class="who a h">eu</span><span class="who b h">você</span></div>
+<button class="hold" id="hold" type="button" aria-label="Segure para dar o nó"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" id="arc" cx="50" cy="50" r="46"/></svg><span id="ht" data-done="♥&#xFE0E;">segura aqui</span></button>
+<p class="s hh" id="hh" data-a="isso… segura mais um pouquinho" data-b="quase. segura sem soltar">segura até o fio se ajeitar</p>
+<p class="s rv">E se ainda não for a hora, tudo bem. O fio não arrebenta.</p>
+<div class="tied mv" id="tied" hidden><p class="d red it">Nó dado.</p><p>Obrigado por ainda segurar o fio do outro lado.</p></div>
+</div></section>
+
+<style>
+.dawn{position:relative;height:110vh;background:linear-gradient(180deg,var(--bg) 0%,#1c0e13 28%,#4d2229 52%,#a86e69 72%,#e4c3b5 88%,var(--dawn) 100%)}
+.dawn i{position:absolute;left:50%;top:0;width:1.5px;height:100%;margin-left:-.75px;background:var(--red);transform-origin:top;transform:scaleY(var(--dp,1))}
+.js .dawn i{transform:scaleY(var(--dp,0))}
+.end{background:var(--dawn);color:var(--dink);padding:0 0 56px}
+.eh{display:block;width:30px;height:30px;margin:-2px auto 64px;overflow:visible}
+.eh path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.js .eh path{stroke-dasharray:64;stroke-dashoffset:64;transition:stroke-dashoffset 2.4s ease .3s}
+.js .eh.in path,.noanim .eh path{stroke-dashoffset:0}
+.end .s{color:#7b625e}
+.sig{margin:1.4em 0 0;font-size:2.1rem;line-height:1;color:var(--dink)}
+.sig span{display:inline-block;transform:rotate(-3deg);transform-origin:left center}
+.ps{margin:2.2em 0 0;font-size:1.45rem;line-height:1.3;color:#5e4743}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:64px;padding-top:18px;border-top:1px solid rgba(43,27,30,.14)}
+.ft p{margin:0}
+.again{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(43,27,30,.28);background:none;color:var(--dink);font:inherit;font-size:.9375rem;cursor:pointer}
+.again:focus-visible{outline:1.5px solid var(--red);outline-offset:3px}
+</style>
+<div class="dawn" id="dawn" aria-hidden="true"><i></i></div>
+<section class="end" id="end"><div class="col">
+<svg class="eh rv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6.5 16.4 3 13 3 9.2 3 6.6 5 4.8 7.3 4.8c1.9 0 3.6 1.1 4.7 2.9 1.1-1.8 2.8-2.9 4.7-2.9C19 4.8 21 6.6 21 9.2c0 3.8-3.5 7.2-9 11.3z"/></svg>
+<p class="s rv" id="here" hidden>Faz <span id="hereT">alguns minutos</span> que você tá aqui.</p>
+<p class="rv">Obrigado por cada segundo.</p>
+<h2 class="d rv">Eu te amo.</h2>
+<p class="rv">Do jeito mais simples e mais inteiro que eu sei.</p>
+<p class="sig h rv"><span>seu, sempre.</span></p>
+<p class="ps h rv">p.s. se quiser, me manda só um “oi”. eu entendo o resto.</p>
+<div class="ft"><p class="s">feito com o coração na mão</p><button class="again" id="again" type="button">ler de novo</button></div>
+</div></section>
+</main>
+
+<script>
+{
+const D = document, R0 = D.documentElement;
+const $ = s => D.querySelector(s), $$ = s => Array.from(D.querySelectorAll(s));
+const safe = f => { try { return f(); } catch (e) { if (window.console) console.error(e); return null; } };
+const quiet = p => { if (p && p.catch) p.catch(() => {}); };
+const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const RED = '#e3364c', TAU = Math.PI * 2;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const watch = (el, cb, margin) => { const seen = new IntersectionObserver(es => cb(es[es.length - 1].isIntersecting), { rootMargin: margin || '0px' }); seen.observe(el); return seen; };
+let seed = 20241117;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let openedAt = 0;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+
+/* o fio: 372 pontos que trocam de forma; só é redesenhado quando algo muda */
+const N1 = 36, N2 = 300, N3 = 36, N = N1 + N2 + N3;
+const seg = (a, o, n, ax, ay, bx, by) => { for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) : 0; a[(o + i) * 2] = ax + (bx - ax) * t; a[(o + i) * 2 + 1] = ay + (by - ay) * t; } };
+const ends = (a, x0, y0, x1, y1) => { seg(a, 0, N1, x0, y0, a[N1 * 2], a[N1 * 2 + 1]); const L = (N1 + N2 - 1) * 2; seg(a, N1 + N2, N3, a[L], a[L + 1], x1, y1); return a; };
+const shLine = (x0, x1, y, m0, m1) => { const a = new Float32Array(N * 2); seg(a, N1, N2, m0, y, m1, y); return ends(a, x0, y, x1, y); };
+const shHeart = (x0, x1, y, cx, k) => { const a = new Float32Array(N * 2); for (let i = 0; i < N2; i++) { const t = Math.PI + TAU * i / (N2 - 1), s = Math.sin(t); a[(N1 + i) * 2] = cx + 16 * s * s * s * k; a[(N1 + i) * 2 + 1] = y - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 17) * k; } return ends(a, x0, y, x1, y); };
+const shTangle = (x0, x1, y, cx, cy, r) => {
+  const a = new Float32Array(N * 2);
+  for (let i = 0; i < N2; i++) { const w = i / (N2 - 1) * Math.PI * 10; a[(N1 + i) * 2] = cx + r * (.62 * Math.sin(w + .4) + .26 * Math.sin(2.7 * w + 1.3) + .12 * Math.sin(4.3 * w + .2)); a[(N1 + i) * 2 + 1] = cy + r * (.58 * Math.cos(1.06 * w) + .27 * Math.cos(3.1 * w + .7) + .15 * Math.cos(4.7 * w + 2.1)); }
+  const M = 28, sm = t => t * t * (3 - 2 * t);
+  for (let i = 0; i < M; i++) { const w = sm(1 - i / M), j = (N1 + i) * 2, q = (N1 + N2 - 1 - i) * 2; a[j] += (cx - r * .95 - a[j]) * w; a[j + 1] += (y - a[j + 1]) * w; a[q] += (cx + r * .95 - a[q]) * w; a[q + 1] += (y - a[q + 1]) * w; }
+  return ends(a, x0, y, x1, y);
+};
+const shLoop = (x0, x1, y, cx, r) => { const a = new Float32Array(N * 2); for (let i = 0; i < N2; i++) { const u = i / (N2 - 1), t = Math.PI / 2 - u * TAU; a[(N1 + i) * 2] = cx + r * .92 * Math.cos(t) + (u - .5) * r * .75; a[(N1 + i) * 2 + 1] = y - r * .9 + r * .9 * Math.sin(t) - Math.sin(u * Math.PI) * r * .06; } return ends(a, x0, y, x1, y); };
+const mixInto = (o, A, B, t) => { for (let i = 0; i < o.length; i++) o[i] = A[i] + (B[i] - A[i]) * t; };
+const surface = cv => { const c = { cv, g: cv.getContext('2d'), W: 0, H: 0, dpr: 1 }; c.fit = () => { const d = Math.min(window.devicePixelRatio || 1, 1.5), w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight); if (w === c.W && h === c.H && d === c.dpr) return false; c.W = w; c.H = h; c.dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); return true; }; return c; };
+const paint = (c, P) => { const g = c.g; g.setTransform(c.dpr, 0, 0, c.dpr, 0, 0); g.clearRect(0, 0, c.W, c.H); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = RED; g.lineWidth = 1.7; g.beginPath(); g.moveTo(P[0], P[1]); for (let i = 1; i < N - 1; i++) { const x = P[i * 2], y = P[i * 2 + 1]; g.quadraticCurveTo(x, y, (x + P[i * 2 + 2]) / 2, (y + P[i * 2 + 3]) / 2); } g.lineTo(P[N * 2 - 2], P[N * 2 - 1]); g.stroke(); };
+const dot = (c, x, y, r, a) => { const g = c.g; g.globalAlpha = a; g.fillStyle = RED; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1; };
+
+/* a primeira tela tem a altura exata da tela; data e saudação conforme a hora dela */
+safe(() => {
+  const sec = $('#hello'), fit = () => { if (!R0.classList.contains('opening')) sec.style.height = innerHeight + 'px'; };
+  fit(); addEventListener('resize', fit);
+  const d = new Date(), dt = $('#dt'), gm = $('#gm');
+  if (dt) dt.textContent = d.toLocaleDateString('pt-BR', { weekday: 'long' }) + ', ' + d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) + ', ' + String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0');
+  if (gm) { const h = d.getHours(), base = gm.textContent.trim(); gm.textContent = h < 5 ? gm.dataset.x : (h < 12 ? gm.dataset.m : h < 18 ? gm.dataset.t : gm.dataset.n) + ' ' + base; }
+});
+
+/* caixinha de música, gerada ao vivo (leve: 2 parciais por nota, reverb curto) */
+const AU = safe(() => {
+  const A = { ctx: null, bus: null, out: null, on: false, next: 0, step: 0, timer: 0 };
+  const CH = [[62, 69, 74, 77, 81, 86], [58, 65, 70, 74, 77, 82], [65, 72, 77, 81, 84, 89], [60, 67, 72, 76, 79, 84]];
+  const PAT = [0, 2, 3, 4, 5, 4, 3, 2], EI = 60 / 56 / 2, VOL = .42, btn = $('#snd');
+  const imp = (c, sec, dec) => { const n = Math.floor(c.sampleRate * sec), b = c.createBuffer(2, n, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, dec); } return b; };
+  const init = () => {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    const c = new AC(), out = c.createGain(), lp = c.createBiquadFilter(), bus = c.createGain(), dry = c.createGain(), wet = c.createGain(), rv = c.createConvolver();
+    out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 5000; dry.gain.value = .85; wet.gain.value = .5; rv.buffer = imp(c, 1.8, 2.2);
+    bus.connect(dry); bus.connect(rv); rv.connect(wet); dry.connect(lp); wet.connect(lp); lp.connect(out); out.connect(c.destination);
+    A.ctx = c; A.bus = bus; A.out = out; return true;
+  };
+  const pluck = (m, t, v) => {
+    const c = A.ctx, f = 440 * Math.pow(2, (m - 69) / 12), g = c.createGain();
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 2.2); g.connect(A.bus);
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+    o1.frequency.value = f; o2.frequency.value = f * 2.005; g2.gain.setValueAtTime(.22, t); g2.gain.exponentialRampToValueAtTime(.0001, t + 1);
+    o1.connect(g); o2.connect(g2); g2.connect(g); o1.start(t); o2.start(t); o1.stop(t + 2.3); o2.stop(t + 1.1);
+  };
+  const sched = () => {
+    const c = A.ctx; if (!c || c.state !== 'running') return;
+    if (A.next < c.currentTime) A.next = c.currentTime + .05;
+    while (A.next < c.currentTime + .4) {
+      const s = A.step, bar = Math.floor(s / 8) % 4, i = s % 8;
+      if (A.on) { pluck(CH[bar][PAT[i]], A.next + Math.random() * .012, (i === 0 ? .2 : .11) * (.85 + Math.random() * .3)); if (i === 0) pluck(CH[bar][0] - 12, A.next, .13); }
+      A.next += EI; A.step++;
+    }
+  };
+  const ui = on => { if (!btn) return; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  const fade = (to, sec) => { const g = A.out.gain, now = A.ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + sec); };
+  const start = () => {
+    if (!A.ctx && !init()) return;
+    const c = A.ctx; if (c.state !== 'running') quiet(c.resume());
+    A.on = true; ui(true); A.next = c.currentTime + .25;
+    if (!A.timer) A.timer = setInterval(sched, 120);
+    fade(VOL, 4);
+  };
+  if (btn) btn.addEventListener('click', () => { safe(() => {
+    if (!A.ctx) { start(); return; }
+    A.on = !A.on; ui(A.on);
+    if (A.on && A.ctx.state !== 'running') quiet(A.ctx.resume());
+    fade(A.on ? VOL : 0, A.on ? 2 : .5);
+  }); });
+  D.addEventListener('visibilitychange', () => { if (!A.ctx) return; if (D.hidden) quiet(A.ctx.suspend()); else if (A.on) quiet(A.ctx.resume()); });
+  const live = () => A.ctx && A.on && A.ctx.state === 'running';
+  return {
+    start,
+    chime() { if (live()) pluck([81, 84, 86, 89][Math.floor(Math.random() * 4)], A.ctx.currentTime + .02, .14); },
+    flourish() { if (!live()) return; const t = A.ctx.currentTime + .05; [77, 81, 84, 89, 93].forEach((m, i) => pluck(m, t + i * .14, .15)); }
+  };
+});
+
+/* a porta: um laço solto desenhado uma vez; só anima quando ela toca */
+const GT = safe(() => {
+  const cv = $('#gcv'); if (!cv) return null;
+  const c = surface(cv), out = new Float32Array(N * 2);
+  let A = null, L = null, t0 = 0;
+  const build = () => { c.fit(); const W = c.W, H = c.H, r = Math.min(W * .24, H * .13, 130), y = Math.round(H * .6), cx = W / 2; A = shLoop(-20, W + 20, y, cx, r); L = shLine(-20, W + 20, y, cx - r * .9, cx + r * .9); };
+  const draw = m => { mixInto(out, A, L, m); paint(c, out); };
+  const frame = ts => { const m = ease(clamp((ts - t0) / 1100, 0, 1)); draw(m); if (m < 1) requestAnimationFrame(frame); };
+  build(); draw(0);
+  addEventListener('resize', () => { if (!t0) { build(); draw(0); } });
+  return { pull() { if (t0) return; t0 = performance.now(); requestAnimationFrame(frame); } };
+});
+
+let revealObs = null;
+const startReveal = () => {
+  const els = $$('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  revealObs = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => { e.target.style.transitionDelay = (i * .14).toFixed(2) + 's'; e.target.classList.add('in'); revealObs.unobserve(e.target); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  els.forEach(el => revealObs.observe(el));
+};
+const open = () => {
+  if (R0.classList.contains('opening')) return;
+  try { if (AU) AU.start(); } catch (e) {}
+  R0.classList.add('opening');
+  scrollTo(0, 0);
+  openedAt = Date.now();
+  if (GT) GT.pull();
+  setTimeout(() => safe(startReveal), 1150);
+  setTimeout(() => R0.classList.add('opened'), 2100);
+};
+safe(() => {
+  const gate = $('#gate'); if (!gate) return;
+  gate.addEventListener('click', open);
+  gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+
+/* rascunhos riscados, um por um */
+safe(() => {
+  const list = $('#dl'), after = $('#dla'); if (!list || !after) return;
+  const items = $$('#dl li'); let ran = false;
+  const run = async () => {
+    if (ran) return; ran = true;
+    if (reduce) { items.forEach(li => li.classList.add('on', 'x')); after.classList.add('in'); return; }
+    for (const li of items) { li.classList.add('on'); await wait(850); li.classList.add('x'); buzz(6); await wait(520); }
+    await wait(300); after.classList.add('in');
+  };
+  const draftObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { draftObs.disconnect(); run(); } }, { threshold: .6 });
+  draftObs.observe(list);
+});
+
+/* "me desculpa, mas" vira "me desculpa." */
+safe(() => {
+  const el = $('#ty'), c1 = $('#s1'), c2 = $('#s2'); if (!el || !c1 || !c2) return;
+  if (reduce) { c1.classList.add('in'); c2.classList.add('in'); return; }
+  const fin = el.textContent.trim(), draft = el.dataset.draft || fin, tx = D.createElement('span'), cr = D.createElement('span');
+  cr.className = 'cr'; el.textContent = ''; el.append(tx, cr);
+  let ran = false;
+  const run = async () => {
+    if (ran) return; ran = true;
+    for (const ch of draft) { tx.textContent += ch; await wait(ch === ' ' ? 160 : 85 + Math.random() * 95); }
+    await wait(1500);
+    let k = 0; while (k < fin.length && fin[k] === draft[k]) k++;
+    while (tx.textContent.length > k) { tx.textContent = tx.textContent.slice(0, -1); await wait(110); }
+    await wait(500);
+    for (const ch of fin.slice(k)) { tx.textContent += ch; await wait(150); }
+    await wait(1000); cr.classList.add('off'); c1.classList.add('in'); await wait(1200); c2.classList.add('in');
+  };
+  const typeObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { typeObs.disconnect(); setTimeout(run, 350); } }, { threshold: .7 });
+  typeObs.observe(el);
+});
+
+/* o fio vermelho: reto, embola, vira coração; redesenha só enquanto ela rola */
+const TT = safe(() => {
+  const sec = $('#tt'), cv = $('#tcv'); if (!sec || !cv) return null;
+  const c = surface(cv), stk = sec.querySelector('.stk'), steps = $$('#tt .st'), cuts = [0, .16, .38, .52, .66], out = new Float32Array(N * 2);
+  let A = null, B = null, H = null, cx = 0, y = 0, sp = -1, raf = 0, cur = -1, beating = false, on = false;
+  const build = () => { const W = c.W, hs = stk.clientHeight || c.H, r = Math.min(W * .3, hs * .17), k = r / 16; cx = W / 2; y = Math.round(hs * .36 + 14 * k); A = shLine(-20, W + 20, y, cx - r * 1.2, cx + r * 1.2); B = shTangle(-20, W + 20, y, cx, y - 14.5 * k, r * 1.08); H = shHeart(-20, W + 20, y, cx, k); cv.style.setProperty('--ox', cx + 'px'); cv.style.setProperty('--oy', y + 'px'); };
+  const draw = () => {
+    let P0 = A, P1 = A, m = 0, hw = 0;
+    if (sp >= .88) { P0 = P1 = H; hw = 1; }
+    else if (sp >= .66) { m = ease((sp - .66) / .22); P0 = B; P1 = H; hw = m; }
+    else if (sp >= .38) { P0 = P1 = B; }
+    else if (sp >= .16) { m = ease((sp - .16) / .22); P1 = B; }
+    mixInto(out, P0, P1, m); paint(c, out);
+    if (hw > .02) dot(c, cx, y, 2.6, hw);
+    if ((hw >= 1) !== beating) { beating = hw >= 1; cv.classList.toggle('beat', beating); }
+    let i = 0; while (i < cuts.length - 1 && sp >= cuts[i + 1]) i++;
+    if (i !== cur) { cur = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); }
+  };
+  const prog = () => { const r = sec.getBoundingClientRect(), span = r.height - stk.clientHeight; return span > 0 ? clamp(-r.top / span, 0, 1) : 0; };
+  const frame = () => { raf = 0; const p = prog(); sp = sp < 0 ? p : sp + (p - sp) * .2; if (Math.abs(p - sp) < .0006) sp = p; draw(); if (sp !== p) raf = requestAnimationFrame(frame); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  c.fit(); build();
+  watch(sec, vis => { if (vis === on) return; on = vis; if (vis) { addEventListener('scroll', req, { passive: true }); req(); } else removeEventListener('scroll', req); }, '200px 0px');
+  return { resize() { if (c.fit()) { build(); if (sp >= 0) draw(); } } };
+});
+
+/* palavras que se desfazem e viram outras */
+safe(() => {
+  const spl = (s, sc) => Array.from(s).map((ch, i) => '<span style="--i:' + i + (sc ? ';--x:' + (rnd() * 28 - 14).toFixed(1) + 'px;--y:' + (-12 - rnd() * 30).toFixed(1) + 'px;--r:' + Math.round(rnd() * 60 - 30) + 'deg' : '') + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>').join('');
+  $$('.w').forEach(b => {
+    const from = b.textContent.trim(), to = b.dataset.to || from;
+    b.innerHTML = '<span class="wf" aria-hidden="true">' + spl(from, true) + '</span><span class="wt" aria-hidden="true">' + spl(to, false) + '</span>';
+    b.setAttribute('aria-label', from);
+    b.addEventListener('click', () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.setAttribute('aria-label', to); buzz(8); if (AU) AU.chime(); });
+  });
+});
+
+/* contador desde o começo de vocês (só atualiza quando está na tela) */
+safe(() => {
+  const sec = $('#days'), n = $('#dn'), tx = $('#dtx'); if (!sec || !n || !tx) return;
+  const parts = (sec.dataset.start || '2024-11-17').split('-').map(Number), start = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+  const pl = (v, a, b) => v + ' ' + (v === 1 ? a : b);
+  const up = () => { const ms = Date.now() - start; if (ms < 0) return; const dd = Math.floor(ms / 864e5); let r = ms - dd * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const mi = Math.floor(r / 6e4), s = Math.floor((r - mi * 6e4) / 1e3); n.textContent = dd.toLocaleString('pt-BR'); tx.textContent = pl(h, 'hora', 'horas') + ', ' + pl(mi, 'minuto', 'minutos') + ' e ' + pl(s, 'segundo', 'segundos'); };
+  let tm = 0;
+  watch(sec, v => { if (v && !tm) { up(); tm = setInterval(up, 1000); } else if (!v && tm) { clearInterval(tm); tm = 0; } });
+  up();
+});
+
+/* quanto tempo ela ficou lendo */
+safe(() => {
+  const p = $('#here'), t = $('#hereT'), sec = $('#end'); if (!p || !t || !sec) return;
+  const fmt = ms => { const s = Math.floor(ms / 1000), m = Math.floor(s / 60), r = s % 60, a = m === 1 ? '1 minuto' : m + ' minutos', b = r === 1 ? '1 segundo' : r + ' segundos'; return m === 0 ? b : r === 0 ? a : a + ' e ' + b; };
+  const up = () => { if (!openedAt) return; t.textContent = fmt(Date.now() - openedAt); if (p.hidden) p.hidden = false; };
+  let tm = 0;
+  watch(sec, v => { if (v && !tm) { up(); tm = setInterval(up, 1000); } else if (!v && tm) { clearInterval(tm); tm = 0; } }, '300px 0px');
+});
+
+/* segurar pra dar o nó; desenha só enquanto o fio se mexe */
+const KN = safe(() => {
+  const cv = $('#kcv'), btn = $('#hold'); if (!cv || !btn) return null;
+  const c = surface(cv), kf = cv.parentElement, arc = $('#arc'), hint = $('#hh'), lab = $('#ht'), tied = $('#tied'), C = 289.03, out = new Float32Array(N * 2);
+  let S = null, HH = null, cx = 0, y = 0, x0 = 0, x1 = 0, h = 0, holding = false, done = false, raf = 0, last = 0;
+  const build = () => {
+    const W = c.W, Hc = c.H; x0 = W * .08; x1 = W * .92; y = Math.round(Hc * .66); cx = W / 2;
+    const k = Math.min(W * .13 / 16, (y - 10) / 29), sag = Math.min(34, Hc * .17);
+    S = new Float32Array(N * 2);
+    const bz = (u, o) => { const a = 1 - u; S[o * 2] = a * a * x0 + 2 * a * u * cx + u * u * x1; S[o * 2 + 1] = y + 4 * a * u * sag; };
+    for (let i = 0; i < N1; i++) bz(.45 * i / (N1 - 1), i);
+    for (let i = 0; i < N2; i++) bz(.45 + .1 * i / (N2 - 1), N1 + i);
+    for (let i = 0; i < N3; i++) bz(.55 + .45 * i / (N3 - 1), N1 + N2 + i);
+    HH = shHeart(x0, x1, y, cx, k);
+    kf.style.setProperty('--ox', cx + 'px'); kf.style.setProperty('--oy', y + 'px');
+  };
+  const draw = () => { const e = ease(h); mixInto(out, S, HH, e); paint(c, out); dot(c, x0, y, 3, 1); dot(c, x1, y, 3, 1); if (e > .5) dot(c, cx, y, 2.4, (e - .5) * 2); arc.style.strokeDashoffset = (C * (1 - h)).toFixed(2); };
+  const burst = () => {
+    if (reduce) return;
+    const r = btn.getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top + r.height / 2;
+    for (let i = 0; i < 16; i++) {
+      const s = D.createElement('span'); s.className = 'pt'; s.textContent = '♥︎'; s.style.left = bx + 'px'; s.style.top = by + 'px';
+      s.style.setProperty('--dx', Math.round(Math.random() * 220 - 110) + 'px'); s.style.setProperty('--dy', Math.round(-140 - Math.random() * 260) + 'px');
+      s.style.setProperty('--r', Math.round(Math.random() * 70 - 35) + 'deg'); s.style.setProperty('--s', (.7 + Math.random() * 1.1).toFixed(2));
+      s.style.animationDelay = (Math.random() * .5).toFixed(2) + 's'; D.body.appendChild(s); setTimeout(() => s.remove(), 4700);
+    }
+  };
+  const finish = () => {
+    done = true; holding = false; btn.classList.remove('down'); btn.classList.add('ok'); btn.setAttribute('aria-label', 'Nó dado');
+    lab.textContent = lab.dataset.done || '♥'; hint.textContent = ''; buzz([35, 90, 35]); if (AU) AU.flourish(); burst();
+    kf.classList.add('beat'); tied.hidden = false; setTimeout(() => tied.classList.add('in'), 60);
+  };
+  const frame = ts => {
+    raf = 0; const dt = last ? Math.min(64, ts - last) : 16; last = ts;
+    if (!done) h = holding ? Math.min(1, h + dt / 2300) : Math.max(0, h - dt / 1000);
+    draw();
+    if (h >= 1 && !done) finish();
+    if (!done && (holding || h > 0)) raf = requestAnimationFrame(frame); else last = 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const down = e => { if (done) return; if (e.cancelable) e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (x) {} holding = true; btn.classList.add('down'); hint.textContent = hint.dataset.a; kick(); };
+  const up = () => { if (!holding) return; holding = false; btn.classList.remove('down'); if (!done && h > .03) hint.textContent = hint.dataset.b; };
+  btn.addEventListener('pointerdown', down);
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => btn.addEventListener(n, up));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); if (!done) { holding = true; btn.classList.add('down'); hint.textContent = hint.dataset.a; kick(); } } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  c.fit(); build(); draw();
+  return { resize() { if (c.fit()) { build(); draw(); } } };
+});
+
+/* o fio atravessa a noite até amanhecer */
+safe(() => {
+  const el = $('#dawn'); if (!el) return; let tk = false, on = false;
+  const up = () => { tk = false; const r = el.getBoundingClientRect(); el.style.setProperty('--dp', clamp((innerHeight * .85 - r.top) / r.height, 0, 1).toFixed(4)); };
+  const req = () => { if (!tk) { tk = true; requestAnimationFrame(up); } };
+  watch(el, v => { if (v === on) return; on = v; if (v) addEventListener('scroll', req, { passive: true }); else removeEventListener('scroll', req); req(); }, '100px 0px');
+});
+
+safe(() => { const b = $('#again'); if (b) b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })); });
+
+let rz = 0;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => safe(() => { if (TT) TT.resize(); if (KN) KN.resize(); }), 200); });
+window.__ok = true;
+}
+</script>
+</body>
+</html>
