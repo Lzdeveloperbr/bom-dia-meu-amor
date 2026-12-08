@@ -6,6 +6,7 @@ Experiência romântica criada especialmente para meu amor. Site estático, resp
 - **Bom dia:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/
 - **Boa noite:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/boa-noite.html
 - **Bom dia 3D:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/bom-dia-3d.html
+- **Pra você:** https://lzdeveloperbr.github.io/bom-dia-meu-amor/pra-voce.html
 
 ## Experiência de bom dia
 - Abertura cinematográfica, céu estrelado, partículas e animações delicadas.
@@ -62,3 +63,11 @@ A página `bom-dia-3d.html` é uma experiência independente que vai do amanhece
 - Contador com efeito de virada, próximo mesversário e marcos do namoro desde **17/11/2024**.
 - Mensagem do dia digitada, raspadinha com vale-presente, álbum 3D de polaroids, 16 motivos, cartas "Abra quando…", carta em envelope e coração para segurar no final.
 - Fotos adicionadas ficam salvas só no aparelho (IndexedDB).
+
+## Pra você
+A página `pra-voce.html` é uma carta de desculpas que vai da noite ao amanhecer:
+- Abertura com um laço de fio vermelho que se estica ao tocar, e música de caixinha gerada no navegador.
+- Rascunhos riscados, um "me desculpa, mas" que apaga o "mas" e a lenda do fio vermelho, que se embola e vira um coração conforme a página desce.
+- Palavras que se transformam ao toque, contador desde **17/11/2024**, promessas e um botão para segurar e dar o nó no fio.
+- O fio só é redesenhado enquanto a página rola, e as batidas do coração são feitas em CSS, para rodar leve em celulares mais simples.
+- O `sw.js` deixa essa página fora do cache, para que alterações cheguem na hora.
